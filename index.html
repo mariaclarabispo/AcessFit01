@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Escolar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login" id="login">
+  <div class="login-box">
+    <h1 style="text-align:center;">AcessFit</h1>
+
+    <label>CNPJ</label>
+    <input type="text" placeholder="00.000.000/0000-00">
+
+    <label>Senha</label>
+    <input type="password" placeholder="****">
+
+    <button onclick="entrar()">Pronto</button>
+  </div>
+</div>
+
+<!-- ================= SISTEMA ================= -->
+<div class="sistema" id="dashboard">
+
+  <!-- MENU LATERAL -->
+  <div class="sidebar">
+    <button class="item" onclick="mostrar('docs')">📄</button>
+    <button class="item" onclick="mostrar('config')">⚙️</button>
+    <button class="item" onclick="mostrar('seguranca')">🔒</button>
+    <button class="item" onclick="mostrar('privacidade')">🛡️</button>
+    <button class="item" onclick="abrirCamera()">📷</button>
+    <button class="item sair" onclick="sair()">🚪</button>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div class="conteudo">
+
+    <!-- DOCUMENTOS -->
+    <div id="docs" class="card ativo">
+      <h2>Documentos</h2>
+
+      <table>
+        <tr>
+          <th>Nome</th>
+          <th>Data</th>
+          <th>Valor</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Davi Luiz</td>
+          <td>12/02/2025</td>
+          <td>R$ 250,00</td>
+          <td class="ok">Confirmado</td>
+        </tr>
+        <tr>
+          <td>João Pedro</td>
+          <td>20/02/2025</td>
+          <td>R$ 300,00</td>
+          <td class="erro">Pendente</td>
+        </tr>
+        <tr>
+          <td>Sarah</td>
+          <td>05/02/2025</td>
+          <td>R$ 280,00</td>
+          <td class="ok">Confirmado</td>
+        </tr>
+        <tr>
+          <td>Lucas</td>
+          <td>18/02/2025</td>
+          <td>R$ 220,00</td>
+          <td class="erro">Pendente</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div id="config" class="card">
+      <h2>Configurações</h2>
+
+      <button class="option">🏢 Nome da empresa</button>
+      <button class="option">📞 Contatos</button>
+      <button class="option">⚙️ Preferências do sistema</button>
+    </div>
+
+    <!-- SEGURANÇA -->
+    <div id="seguranca" class="card">
+      <h2>Segurança</h2>
+
+      <button class="option">🔑 Alterar senha</button>
+      <button class="option">🛡️ Verificação em duas etapas</button>
+      <button class="option">📍 Atividade recente</button>
+    </div>
+
+    <!-- PRIVACIDADE -->
+    <div id="privacidade" class="card">
+      <h2>Privacidade</h2>
+
+      <button class="option">📂 Gerenciar dados</button>
+      <button class="option">👁️ Permissões de acesso</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= CÂMERA ================= -->
+<div id="cameraBox" class="camera-box">
+  <video id="video" autoplay></video>
+  <button onclick="fecharCamera()">Fechar câmera</button>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+let stream;
+
+function entrar() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "flex";
+}
+
+function mostrar(id) {
+  document.querySelectorAll(".card").forEach(card => {
+    card.classList.remove("ativo");
+  });
+  document.getElementById(id).classList.add("ativo");
+}
+
+function sair() {
+  location.reload();
+}
+
+function abrirCamera() {
+  document.getElementById("cameraBox").style.display = "flex";
+
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(s => {
+      stream = s;
+      document.getElementById("video").srcObject = s;
+    })
+    .catch(() => alert("Permissão da câmera negada"));
+}
+
+function fecharCamera() {
+  document.getElementById("cameraBox").style.display = "none";
+  if (stream) stream.getTracks().forEach(t => t.stop());
+}
+</script>
+
+</body>
+</html>
